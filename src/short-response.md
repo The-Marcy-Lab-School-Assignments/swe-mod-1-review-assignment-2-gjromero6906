@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -21,19 +22,18 @@ console.log(playlist1.songCount);
 ```
 
 Part A: What will be logged to the console? Why?
-
 Part B: How would you modify the code so that reassigning `playlist2.songCount` does NOT affect `playlist1`.songCount? Write the corrected code below your response (we've provided the broken code again for you to fix).
 
 ### Response 1
 
-Your response...
+The out put will be 15 because `const playlist2 = playlist1;` this did not copy playlist1 values but the reference code.
 
 **Corrected Code:**
 
 ```js
 // fix this!
 const playlist1 = { name: "My Favorites", songCount: 10 };
-const playlist2 = playlist1;
+const playlist2 = { ...playlist1 }; //copy values of playlist1 into playlist2
 playlist2.songCount = 15;
 console.log(playlist1.songCount);
 ```
@@ -47,7 +47,7 @@ const students = [
   { name: "Maya", grade: 92, passed: true },
   { name: "Jamal", grade: 78, passed: true },
   { name: "Destiny", grade: 88, passed: true },
-  { name: "Marcus", grade: 95, passed: true }
+  { name: "Marcus", grade: 95, passed: true },
 ];
 ```
 
@@ -60,7 +60,10 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 ### Response 2
 
-Your response...
+1.I would use the `filter` method since we have a specific condition we are trying to satisfy which is grades above an 85.
+2.I would use `find` to find `Destiny` student and update their grade value
+3.I would use the reduce method to go through the whole `students` array and add all their grade values to get the total then divide that total by the total number of students.
+4.I use a `foreach` to create a string interpolation for each student.
 
 ---
 
@@ -71,7 +74,7 @@ We should expect that the code below prints the array `[ 'A', 'B', 'C', 'D' ]` b
 Explain why this error occurs, how to fix it, and provide a suggestion for how to avoid this error in the future.
 
 ```js
-const letters = ['a', 'b', 'c', 'd'];
+const letters = ["a", "b", "c", "d"];
 const capitalize = (str) => str.toUpperCase();
 
 const upperCaseLetters = letters.map(capitalize());
@@ -82,9 +85,7 @@ console.log(upperCaseLetters);
 
 ### Response 3
 
-Your response...
-
----
+## It gives an error because you are not giving `capitalize()`a parameter and javascript will automatically fill it as undefined. To fix this error we will fix `const upperCaseLetters = letters.map(capitalize());` by `letters.map((letter)=>capitalize(letter));`
 
 ## Prompt 4
 
@@ -94,7 +95,7 @@ Given this code:
 const orders = [
   { id: 1, total: 45 },
   { id: 2, total: 23 },
-  { id: 3, total: 67 }
+  { id: 3, total: 67 },
 ];
 
 const grandTotal = orders.reduce((sum, order) => {
@@ -105,10 +106,12 @@ const grandTotal = orders.reduce((sum, order) => {
 - Part A: What will `grandTotal` equal after this code runs?
 - Part B: Explain what the `0` at the end of the reduce method does. Why is it important?
 - Part C: Walk through what happens in the FIRST iteration of reduce:
-    - What is the value of sum?
-    - What is the value of order?
-    - What gets returned?
+  - What is the value of sum?
+  - What is the value of order?
+  - What gets returned?
 
 ### Response 4
 
-Your response...
+A.135
+b.`0` is the initial value where we will start at with out it it will still run but an unexpect out put may occur
+c. first run through sum is 0,order will be first object of orders `{ id: 1, total: 45 }` and what is return is the value of 0 + 45 so 45.
